@@ -1,0 +1,174 @@
+/* ==========================================================================
+   SYNCHRONIZED THEME TOKENS
+   Shared source of truth between DOM/CSS UI and the Three.js 3D universe.
+   ========================================================================== */
+
+:root,
+[data-theme="cosmic-rose"] {
+  --theme-name: "Cosmic Rose";
+  --bg-void: #07040f;
+  --bg-deep: #130926;
+  --bg-nebula: #26103e;
+  --bg-surface: rgba(19, 12, 34, 0.56);
+  --bg-surface-strong: rgba(16, 10, 29, 0.86);
+  --bg-surface-hover: rgba(34, 21, 58, 0.72);
+  --bg-input: rgba(10, 6, 20, 0.62);
+
+  --border: rgba(246, 201, 122, 0.16);
+  --border-subtle: rgba(255, 255, 255, 0.09);
+  --border-strong: rgba(246, 201, 122, 0.45);
+
+  --text-primary: #fbf6ef;
+  --text-secondary: rgba(240, 232, 245, 0.74);
+  --text-muted: rgba(209, 195, 224, 0.54);
+  --text-on-accent: #140a1d;
+
+  --accent-primary: #f6c97a;
+  --accent-secondary: #ff5f9e;
+  --accent-tertiary: #9e74ff;
+
+  --accent-primary-rgb: 246, 201, 122;
+  --accent-secondary-rgb: 255, 95, 158;
+  --accent-tertiary-rgb: 158, 116, 255;
+
+  --three-bg: #07040f;
+  --three-fog: #120824;
+  --three-star: #fff5e6;
+}
+
+[data-theme="aurora-borealis"] {
+  --theme-name: "Aurora Borealis";
+  --bg-void: #030912;
+  --bg-deep: #071b26;
+  --bg-nebula: #0c2e38;
+  --bg-surface: rgba(7, 23, 33, 0.58);
+  --bg-surface-strong: rgba(6, 19, 28, 0.88);
+  --bg-surface-hover: rgba(14, 38, 52, 0.72);
+  --bg-input: rgba(3, 12, 19, 0.64);
+
+  --border: rgba(61, 242, 208, 0.18);
+  --border-subtle: rgba(226, 248, 255, 0.09);
+  --border-strong: rgba(61, 242, 208, 0.48);
+
+  --text-primary: #effcff;
+  --text-secondary: rgba(213, 241, 247, 0.75);
+  --text-muted: rgba(169, 214, 226, 0.55);
+  --text-on-accent: #041319;
+
+  --accent-primary: #3df2d0;
+  --accent-secondary: #8a7dff;
+  --accent-tertiary: #7bd6ff;
+
+  --accent-primary-rgb: 61, 242, 208;
+  --accent-secondary-rgb: 138, 125, 255;
+  --accent-tertiary-rgb: 123, 214, 255;
+
+  --three-bg: #030912;
+  --three-fog: #071a24;
+  --three-star: #e6fbff;
+}
+
+[data-theme="solar-champagne"] {
+  --theme-name: "Solar Champagne";
+  --bg-void: #0d0704;
+  --bg-deep: #201208;
+  --bg-nebula: #381c0c;
+  --bg-surface: rgba(28, 16, 9, 0.6);
+  --bg-surface-strong: rgba(23, 12, 7, 0.88);
+  --bg-surface-hover: rgba(48, 26, 13, 0.74);
+  --bg-input: rgba(14, 8, 4, 0.66);
+
+  --border: rgba(255, 203, 97, 0.19);
+  --border-subtle: rgba(255, 238, 212, 0.09);
+  --border-strong: rgba(255, 203, 97, 0.5);
+
+  --text-primary: #fff8ed;
+  --text-secondary: rgba(246, 228, 205, 0.75);
+  --text-muted: rgba(217, 188, 154, 0.56);
+  --text-on-accent: #1c0d04;
+
+  --accent-primary: #ffcb61;
+  --accent-secondary: #ff7748;
+  --accent-tertiary: #ffa396;
+
+  --accent-primary-rgb: 255, 203, 97;
+  --accent-secondary-rgb: 255, 119, 72;
+  --accent-tertiary-rgb: 255, 163, 150;
+
+  --three-bg: #0d0704;
+  --three-fog: #211107;
+  --three-star: #fff3da;
+}
+
+[data-theme="midnight-opal"] {
+  --theme-name: "Midnight Opal";
+  --bg-void: #040614;
+  --bg-deep: #0e1538;
+  --bg-nebula: #1d2057;
+  --bg-surface: rgba(14, 19, 48, 0.58);
+  --bg-surface-strong: rgba(11, 15, 40, 0.88);
+  --bg-surface-hover: rgba(25, 33, 78, 0.74);
+  --bg-input: rgba(6, 9, 26, 0.65);
+
+  --border: rgba(126, 166, 255, 0.2);
+  --border-subtle: rgba(235, 240, 255, 0.09);
+  --border-strong: rgba(255, 130, 217, 0.48);
+
+  --text-primary: #f3f6ff;
+  --text-secondary: rgba(218, 226, 255, 0.75);
+  --text-muted: rgba(176, 190, 238, 0.56);
+  --text-on-accent: #070c24;
+
+  --accent-primary: #82aaff;
+  --accent-secondary: #ff82d9;
+  --accent-tertiary: #72f2c8;
+
+  --accent-primary-rgb: 130, 170, 255;
+  --accent-secondary-rgb: 255, 130, 217;
+  --accent-tertiary-rgb: 114, 242, 200;
+
+  --three-bg: #040614;
+  --three-fog: #0d1435;
+  --three-star: #edf3ff;
+}
+
+/* Derived gradients & shadows automatically track the active palette */
+:root,
+[data-theme] {
+  --gradient-brand: linear-gradient(135deg, var(--accent-primary) 0%, var(--accent-secondary) 55%, var(--accent-tertiary) 100%);
+  --gradient-cta: linear-gradient(120deg, var(--accent-primary) 0%, var(--accent-secondary) 100%);
+  --gradient-text: linear-gradient(115deg, #ffffff 8%, var(--accent-primary) 48%, var(--accent-secondary) 92%);
+  --gradient-surface-sheen: linear-gradient(145deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.01) 42%, transparent 100%);
+  --shadow-card: 0 22px 60px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  --shadow-glow: 0 0 38px rgba(var(--accent-primary-rgb), 0.24), 0 0 70px rgba(var(--accent-secondary-rgb), 0.14);
+  --shadow-button: 0 10px 30px rgba(var(--accent-secondary-rgb), 0.28), 0 4px 12px rgba(var(--accent-primary-rgb), 0.2);
+
+  --font-display: "Cormorant Garamond", "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+  --radius-pill: 999px;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --nav-height: 74px;
+}
+
+/* Smooth synchronized palette transitions across UI */
+body,
+.glass-card,
+.navbar,
+.nav-pill,
+.btn,
+.countdown-unit,
+.theme-swatch,
+.customizer-drawer,
+.modal-card {
+  transition: background-color 0.45s var(--ease-out-expo),
+              border-color 0.45s var(--ease-out-expo),
+              color 0.35s ease,
+              box-shadow 0.45s var(--ease-out-expo);
+}

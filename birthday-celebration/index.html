@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="cosmic-rose">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Elena's 25th — A Celestial Birthday Celebration</title>
+  <meta name="description" content="A multi-section interactive birthday celebration experience featuring a scroll-reactive 3D universe, synchronized themes, live countdown, memories gallery with local photo upload, party schedule & RSVP, wishes guestbook, and live customization." />
+
+  <!-- Editorial serif + geometric sans + monospace (graceful system fallbacks offline) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/themes.css" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Scroll progress bar -->
+  <div id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Optional photo tint backdrop -->
+  <div id="backdrop-photo" aria-hidden="true"></div>
+
+  <!-- Three.js scroll-reactive 3D universe -->
+  <canvas id="universe-canvas" aria-hidden="true"></canvas>
+
+  <!-- Subtle editorial grain -->
+  <div class="grain-overlay" aria-hidden="true"></div>
+
+  <!-- Confetti & fireworks overlay -->
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Navigation bar -->
+  <header class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a href="#hero" class="brand" aria-label="Birthday home">
+        <span class="brand-mark" id="brand-mark">E</span>
+        <span class="brand-meta">
+          <span class="brand-title" id="brand-title">Elena's 25th</span>
+          <span class="brand-mini-countdown" id="nav-countdown">Loading orbit...</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary sections">
+        <a href="#countdown" class="nav-link" data-section="countdown">Countdown</a>
+        <a href="#highlights" class="nav-link" data-section="highlights">Highlights</a>
+        <a href="#memories" class="nav-link" data-section="memories">Memories</a>
+        <a href="#schedule" class="nav-link" data-section="schedule">Schedule &amp; RSVP</a>
+        <a href="#wishes" class="nav-link" data-section="wishes">Wishes</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="icon-btn" id="btn-cycle-theme" title="Cycle synchronized theme" aria-label="Cycle synchronized theme">
+          <span class="theme-cycle-dot"></span>
+        </button>
+        <button class="icon-btn" id="btn-nav-audio" title="Toggle celebration chimes" aria-label="Toggle celebration chimes" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="audio-icon">
+            <path d="M11 5L6 9H2v6h4l5 4V5z"></path>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+          </svg>
+        </button>
+        <button class="icon-btn" id="btn-nav-confetti" title="Launch confetti burst" aria-label="Launch confetti burst">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5.8 11.3L2 22l10.7-3.79"></path>
+            <path d="M4 3h.01"></path><path d="M22 8h.01"></path><path d="M15 2h.01"></path><path d="M22 20h.01"></path>
+            <path d="m22 2-2.24.75a2.9 2.9 0 0 0-1.96 3.12c.1.86-.57 1.63-1.45 1.63h-.38c-.86 0-1.6.6-1.76 1.44L14 10"></path>
+            <path d="m22 13-.82-.33c-.86-.34-1.82.2-1.98 1.11c-.11.7-.72 1.22-1.43 1.22H17"></path>
+            <path d="M11 13c1.93 1.93 2.83 4.17 2 5-.83.83-3.07-.07-5-2-1.93-1.93-2.83-4.17-2-5 .83-.83 3.07.07 5 2Z"></path>
+          </svg>
+        </button>
+        <button class="btn btn-secondary btn-sm" id="btn-open-customizer" aria-label="Open live customization panel">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="4" y1="21" x2="4" y2="14"></line><line x1="4" y1="10" x2="4" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="12"></line><line x1="12" y1="8" x2="12" y2="3"></line>
+            <line x1="20" y1="21" x2="20" y2="16"></line><line x1="20" y1="12" x2="20" y2="3"></line>
+            <line x1="1" y1="14" x2="7" y2="14"></line><line x1="9" y1="8" x2="15" y2="8"></line><line x1="17" y1="16" x2="23" y2="16"></line>
+          </svg>
+          Customize
+        </button>
+        <button class="icon-btn mobile-menu-btn" id="btn-mobile-menu" aria-label="Toggle menu" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Dropdown Navigation -->
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile sections">
+    <a href="#hero" data-section="hero">Home</a>
+    <a href="#countdown" data-section="countdown">Countdown</a>
+    <a href="#highlights" data-section="highlights">Highlights</a>
+    <a href="#memories" data-section="memories">Memories</a>
+    <a href="#schedule" data-section="schedule">Schedule &amp; RSVP</a>
+    <a href="#wishes" data-section="wishes">Wishes Guestbook</a>
+    <a href="#finale" data-section="finale">Make a Wish</a>
+  </nav>
+
+  <!-- Scroll Chapter Rail -->
+  <aside class="chapter-rail" aria-label="Scroll progress chapters">
+    <a href="#hero" class="rail-dot active" data-section="hero" data-label="Arrival"></a>
+    <a href="#countdown" class="rail-dot" data-section="countdown" data-label="Countdown"></a>
+    <a href="#highlights" class="rail-dot" data-section="highlights" data-label="Highlights"></a>
+    <a href="#memories" class="rail-dot" data-section="memories" data-label="Memories"></a>
+    <a href="#schedule" class="rail-dot" data-section="schedule" data-label="Schedule & RSVP"></a>
+    <a href="#wishes" class="rail-dot" data-section="wishes" data-label="Wishes"></a>
+    <a href="#finale" class="rail-dot" data-section="finale" data-label="Make a Wish"></a>
+  </aside>
+
+  <main>
+    <!-- ================================================================
+         SECTION 1: HERO / CELESTIAL ARRIVAL
+         ================================================================ -->
+    <section class="hero" id="hero">
+      <div class="container hero-content">
+        <div class="eyebrow">
+          <span class="eyebrow-dot"></span>
+          <span id="hero-eyebrow">A Midnight Gala Celebration</span>
+        </div>
+
+        <h1 class="hero-title" id="hero-title">Elena's 25th</h1>
+
+        <p class="hero-age-chip" id="hero-age-chip">✦ Celebrating 25 Orbits Around the Sun ✦</p>
+
+        <p class="hero-subtitle" id="hero-subtitle">
+          An evening under the constellations with champagne toasts, shared memories, rooftop music, and the people who make every chapter glow brighter.
+        </p>
+
+        <div class="hero-event-meta">
+          <span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            <strong id="hero-date-label">Saturday, January 16, 2027 · 7:00 PM</strong>
+          </span>
+          <span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <strong id="hero-venue-label">Celeste Rooftop Observatory</strong>
+          </span>
+          <span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <strong id="hero-dress-label">Starlight Cocktail</strong>
+          </span>
+        </div>
+
+        <div class="hero-cta-row">
+          <a href="#schedule" class="btn btn-primary">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            RSVP Now
+          </a>
+          <a href="#memories" class="btn btn-secondary">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            Explore Memories
+          </a>
+          <button class="btn btn-ghost" id="btn-hero-celebrate">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+            Launch Sparkles
+          </button>
+        </div>
+
+        <a href="#countdown" class="scroll-cue" aria-label="Scroll to countdown">
+          <span>Scroll Through the Universe</span>
+          <span class="scroll-cue-mouse"><span class="scroll-cue-wheel"></span></span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SECTION 2: INTERACTIVE COUNTDOWN
+         ================================================================ -->
+    <section class="section" id="countdown">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="eyebrow"><span class="eyebrow-dot"></span><span>Until Lift-Off</span></div>
+          <h2 class="section-title">Counting Every Starlit Second</h2>
+          <p class="section-subtitle">
+            Each ring breathes in sync with your chosen theme palette. Save the date or preview the midnight celebration mode anytime.
+          </p>
+        </div>
+
+        <div class="glass-card countdown-panel reveal">
+          <div class="celebration-banner" id="celebration-banner">
+            <h3 id="celebration-headline">Happy 25th Birthday, Elena!</h3>
+            <p class="bento-copy">The stars have aligned — raise a glass, blow out the candles, and celebrate this unforgettable chapter.</p>
+          </div>
+
+          <div class="countdown-grid" role="timer" aria-live="off">
+            <div class="countdown-unit">
+              <div class="countdown-ring-wrap">
+                <svg class="countdown-ring" viewBox="0 0 120 120">
+                  <defs>
+                    <linearGradient id="ringGradDays" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="var(--accent-primary)" />
+                      <stop offset="100%" stop-color="var(--accent-secondary)" />
+                    </linearGradient>
+                  </defs>
+                  <circle class="ring-track" cx="60" cy="60" r="52" />
+                  <circle class="ring-progress" id="ring-days" cx="60" cy="60" r="52" stroke="url(#ringGradDays)" stroke-dasharray="326.73" stroke-dashoffset="0" />
+                </svg>
+                <span class="countdown-num" id="cd-days">00</span>
+              </div>
+              <span class="countdown-label">Days</span>
+            </div>
+
+            <div class="countdown-unit">
+              <div class="countdown-ring-wrap">
+                <svg class="countdown-ring" viewBox="0 0 120 120">
+                  <circle class="ring-track" cx="60" cy="60" r="52" />
+                  <circle class="ring-progress" id="ring-hours" cx="60" cy="60" r="52" stroke="var(--accent-primary)" stroke-dasharray="326.73" stroke-dashoffset="0" />
+                </svg>
+                <span class="countdown-num" id="cd-hours">00</span>
+              </div>
+              <span class="countdown-label">Hours</span>
+            </div>
+
+            <div class="countdown-unit">
+              <div class="countdown-ring-wrap">
+                <svg class="countdown-ring" viewBox="0 0 120 120">
+                  <circle class="ring-track" cx="60" cy="60" r="52" />
+                  <circle class="ring-progress" id="ring-minutes" cx="60" cy="60" r="52" stroke="var(--accent-secondary)" stroke-dasharray="326.73" stroke-dashoffset="0" />
+                </svg>
+                <span class="countdown-num" id="cd-minutes">00</span>
+              </div>
+              <span class="countdown-label">Minutes</span>
+            </div>
+
+            <div class="countdown-unit">
+              <div class="countdown-ring-wrap">
+                <svg class="countdown-ring" viewBox="0 0 120 120">
+                  <circle class="ring-track" cx="60" cy="60" r="52" />
+                  <circle class="ring-progress" id="ring-seconds" cx="60" cy="60" r="52" stroke="var(--accent-tertiary)" stroke-dasharray="326.73" stroke-dashoffset="0" />
+                </svg>
+                <span class="countdown-num" id="cd-seconds">00</span>
+              </div>
+              <span class="countdown-label">Seconds</span>
+            </div>
+          </div>
+
+          <p class="countdown-target-line" id="countdown-target-line">Target Orbit · Jan 16, 2027 at 7:00 PM</p>
+
+          <div class="countdown-actions">
+            <button class="btn btn-primary btn-sm" id="btn-download-ics">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="12" y1="14" x2="12" y2="18"/><line x1="10" y1="16" x2="14" y2="16"/></svg>
+              Add to Calendar (.ics)
+            </button>
+            <button class="btn btn-secondary btn-sm" id="btn-copy-details">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              Copy Event Invite
+            </button>
+            <button class="btn btn-ghost btn-sm" id="btn-simulate-arrival">
+              Preview Arrival Mode
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SECTION 3: BENTO HIGHLIGHTS
+         ================================================================ -->
+    <section class="section" id="highlights">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="eyebrow"><span class="eyebrow-dot"></span><span>Curated Highlights</span></div>
+          <h2 class="section-title">A Constellation of Moments</h2>
+          <p class="section-subtitle">
+            From milestone stats and tonight's sonic mood to our synchronized evening palette and cake flavor vote.
+          </p>
+        </div>
+
+        <div class="bento-grid">
+          <!-- Feature Story Card -->
+          <article class="glass-card bento-card span-7 reveal">
+            <div>
+              <div class="bento-tag">✦ Milestone Chapter</div>
+              <h3 class="bento-title" id="bento-story-title">Twenty-Five Orbits, Endless Spark</h3>
+              <p class="bento-copy" id="bento-story-copy">
+                From late-night studio sessions and spontaneous coastal drives to hosting candlelit rooftop dinners, this quarter-century has been defined by fearless curiosity, warm laughter, and unforgettable friendships. Tonight we celebrate every mile behind us and every galaxy still ahead.
+              </p>
+            </div>
+            <div class="orbit-progress">
+              <div class="orbit-progress-meta">
+                <span>Current Orbit Progress</span>
+                <strong id="orbit-pct-label">95% Complete</strong>
+              </div>
+              <div class="orbit-track"><div class="orbit-fill" id="orbit-fill" style="width: 95%"></div></div>
+            </div>
+          </article>
+
+          <!-- Numeric Stats Trio -->
+          <article class="glass-card bento-card span-5 reveal">
+            <div>
+              <div class="bento-tag">◈ By The Numbers</div>
+              <h3 class="bento-title">A Life Measured in Wonder</h3>
+            </div>
+            <div class="stat-grid">
+              <div class="stat-tile">
+                <div class="stat-value" id="stat-orbits" data-count="25">0</div>
+                <div class="stat-label">Orbits Completed</div>
+              </div>
+              <div class="stat-tile">
+                <div class="stat-value" id="stat-sunrises" data-count="9131">0</div>
+                <div class="stat-label">Golden Sunrises</div>
+              </div>
+              <div class="stat-tile">
+                <div class="stat-value" data-count="18">0</div>
+                <div class="stat-label">Cities Explored</div>
+              </div>
+              <div class="stat-tile">
+                <div class="stat-value" id="stat-wishes-live">6</div>
+                <div class="stat-label">Wishes Signed</div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Mini Ambient Soundscape Playlist -->
+          <article class="glass-card bento-card span-4 reveal">
+            <div>
+              <div class="bento-tag">♪ Tonight's Soundtrack</div>
+              <h3 class="bento-title">Rooftop Chime Moods</h3>
+              <p class="bento-copy">Tap a vibe below to play a gentle synthesized ambient chord loop.</p>
+              <div class="playlist-list" id="playlist-list"></div>
+            </div>
+          </article>
+
+          <!-- Synchronized Evening Palette / Dress Code -->
+          <article class="glass-card bento-card span-4 reveal">
+            <div>
+              <div class="bento-tag">◇ Aesthetic &amp; Dress Code</div>
+              <h3 class="bento-title" id="bento-dress-title">Starlight Cocktail</h3>
+              <p class="bento-copy">
+                Silks, velvets, and luminous metallic accents inspired by tonight's live synchronized color story. Switch themes anytime to preview new moods.
+              </p>
+            </div>
+            <div>
+              <div class="palette-swatches" id="bento-swatches">
+                <div class="swatch-chip" style="background: var(--bg-deep)"><span>Void</span></div>
+                <div class="swatch-chip" style="background: var(--accent-primary); color: var(--text-on-accent); text-shadow: none;"><span>Gold</span></div>
+                <div class="swatch-chip" style="background: var(--accent-secondary)"><span>Rose</span></div>
+                <div class="swatch-chip" style="background: var(--accent-tertiary)"><span>Violet</span></div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Interactive Cake / Signature Drink Poll -->
+          <article class="glass-card bento-card span-4 reveal">
+            <div>
+              <div class="bento-tag">✧ Guest Vote</div>
+              <h3 class="bento-title">Midnight Cake Selection</h3>
+              <p class="bento-copy">Cast your vote for the midnight centerpiece flavor.</p>
+              <div class="poll-list" id="poll-list"></div>
+            </div>
+          </article>
+
+          <!-- Rotating Quote / Toast Card -->
+          <article class="glass-card bento-card span-12 reveal" style="min-height: auto;">
+            <div class="bento-tag">❝ Favorite Toast From the Crew</div>
+            <p class="quote-text" id="quote-text">"To the friend who turns ordinary Tuesdays into cinema — may your 25th year sparkle twice as bright as your laugh."</p>
+            <div class="quote-footer">
+              <span id="quote-author" style="color: var(--text-secondary); font-size: 0.88rem;">— Maya Lin, Best Friend</span>
+              <button class="btn btn-secondary btn-sm" id="btn-next-quote">Next Toast →</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SECTION 4: MEMORIES GALLERY WITH LOCAL PHOTO UPLOAD
+         ================================================================ -->
+    <section class="section" id="memories">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="eyebrow"><span class="eyebrow-dot"></span><span>Shared Archive</span></div>
+          <h2 class="section-title">Memories Through the Years</h2>
+          <p class="section-subtitle">
+            Browse curated moments or upload your own photos directly from your device — stored privately in your browser with zero server required.
+          </p>
+        </div>
+
+        <div class="gallery-toolbar reveal">
+          <div class="filter-pills" id="gallery-filters" role="tablist" aria-label="Filter memories by category">
+            <button class="pill-btn active" data-filter="all">All Moments</button>
+            <button class="pill-btn" data-filter="Celebrations">Celebrations</button>
+            <button class="pill-btn" data-filter="Adventures">Adventures</button>
+            <button class="pill-btn" data-filter="Milestones">Milestones</button>
+            <button class="pill-btn" data-filter="Uploaded">Your Uploads</button>
+          </div>
+
+          <div class="gallery-tools-right">
+            <div class="layout-toggle" role="group" aria-label="Gallery layout">
+              <button class="active" data-layout="grid">Grid</button>
+              <button data-layout="masonry">Masonry</button>
+              <button data-layout="polaroid">Polaroid</button>
+            </div>
+            <button class="btn btn-primary btn-sm" id="btn-open-upload">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              Upload Photos
+            </button>
+          </div>
+        </div>
+
+        <!-- Inline Drag & Drop Photo Zone -->
+        <div class="upload-dropzone reveal" id="inline-dropzone" role="button" tabindex="0" aria-label="Drop photos here or click to upload">
+          <div class="dropzone-copy">
+            <div class="dropzone-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            </div>
+            <div>
+              <strong>Drop your favorite photos right here</strong>
+              <span>JPG, PNG, or WebP · Multi-select supported · Auto-optimized &amp; persisted in IndexedDB</span>
+            </div>
+          </div>
+          <span class="btn btn-secondary btn-sm">Choose Files</span>
+          <input type="file" id="quick-file-input" accept="image/*" multiple hidden />
+        </div>
+
+        <!-- Photo Grid -->
+        <div class="gallery-grid reveal" id="gallery-grid"></div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SECTION 5: PARTY SCHEDULE & RSVP
+         ================================================================ -->
+    <section class="section" id="schedule">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="eyebrow"><span class="eyebrow-dot"></span><span>Evening Itinerary</span></div>
+          <h2 class="section-title">Party Schedule &amp; RSVP</h2>
+          <p class="section-subtitle">
+            From sunset welcome coupes to midnight sparklers — explore the timeline and reserve your seat beneath the stars.
+          </p>
+        </div>
+
+        <div class="schedule-rsvp-grid">
+          <!-- Left: Timeline -->
+          <div class="glass-card schedule-card reveal">
+            <div class="card-header-row">
+              <h3 class="card-title">Evening Timeline</h3>
+              <button class="btn btn-secondary btn-sm" id="btn-add-stop">+ Add Stop</button>
+            </div>
+
+            <div class="venue-box">
+              <div>
+                <strong id="schedule-venue-name">Celeste Rooftop Observatory</strong>
+                <span id="schedule-venue-address">418 Skyline Terrace, Suite 28 · Penthouse Level</span>
+              </div>
+              <button class="btn btn-ghost btn-sm" id="btn-copy-address">Copy Address</button>
+            </div>
+
+            <div class="timeline" id="timeline-list"></div>
+          </div>
+
+          <!-- Right: Interactive RSVP Form -->
+          <div class="glass-card rsvp-card reveal">
+            <div class="card-header-row">
+              <h3 class="card-title">Reserve Your Spot</h3>
+              <button class="btn btn-ghost btn-sm" id="btn-view-guests">View Guest List</button>
+            </div>
+
+            <div class="rsvp-summary">
+              <div class="rsvp-stat">
+                <strong id="rsvp-confirmed-count">0</strong>
+                <span>Confirmed</span>
+              </div>
+              <div class="rsvp-stat">
+                <strong id="rsvp-total-guests">0</strong>
+                <span>Total Guests</span>
+              </div>
+              <div class="rsvp-stat">
+                <strong id="rsvp-songs-count">0</strong>
+                <span>Song Picks</span>
+              </div>
+            </div>
+
+            <form id="rsvp-form" class="form-grid" novalidate>
+              <div class="form-field full">
+                <label>Will you be joining us?</label>
+                <div class="segmented" id="rsvp-status-group">
+                  <button type="button" class="seg-btn active" data-status="attending">Attending</button>
+                  <button type="button" class="seg-btn" data-status="maybe">Maybe</button>
+                  <button type="button" class="seg-btn" data-status="declining">Can't Make It</button>
+                </div>
+              </div>
+
+              <div class="form-field">
+                <label for="rsvp-name">Full Name *</label>
+                <input class="input" id="rsvp-name" type="text" placeholder="Jordan Rivers" required />
+              </div>
+
+              <div class="form-field">
+                <label for="rsvp-contact">Email or Phone</label>
+                <input class="input" id="rsvp-contact" type="text" placeholder="jordan@example.com" />
+              </div>
+
+              <div class="form-field">
+                <label>Party Size</label>
+                <div class="stepper">
+                  <button type="button" id="guest-minus" aria-label="Decrease guest count">−</button>
+                  <span id="guest-count-val">1</span>
+                  <button type="button" id="guest-plus" aria-label="Increase guest count">+</button>
+                </div>
+              </div>
+
+              <div class="form-field">
+                <label for="rsvp-meal">Meal Preference</label>
+                <select class="select" id="rsvp-meal">
+                  <option value="Herb-Crusted Sea Bass">Herb-Crusted Sea Bass</option>
+                  <option value="Truffle Wild Mushroom Risotto">Truffle Risotto (V)</option>
+                  <option value="Roasted Lemon Chicken">Roasted Lemon Chicken</option>
+                  <option value="Vegan Mezze Tasting">Vegan Mezze Tasting</option>
+                  <option value="Surprise Me / Grazing">Surprise Me / Grazing</option>
+                </select>
+              </div>
+
+              <div class="form-field full">
+                <label for="rsvp-song">DJ Song Request</label>
+                <input class="input" id="rsvp-song" type="text" placeholder="Artist — Song that gets you dancing" />
+              </div>
+
+              <div class="form-field full">
+                <label for="rsvp-notes">Dietary Notes or Message</label>
+                <textarea class="textarea" id="rsvp-notes" placeholder="Allergies, arrival timing, or a quick note..."></textarea>
+              </div>
+
+              <div class="form-field full">
+                <button type="submit" class="btn btn-primary" style="width: 100%;">
+                  Confirm RSVP &amp; Generate Pass
+                </button>
+              </div>
+            </form>
+
+            <div id="rsvp-ticket-slot"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SECTION 6: WISHES GUESTBOOK
+         ================================================================ -->
+    <section class="section" id="wishes">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="eyebrow"><span class="eyebrow-dot"></span><span>Constellation Wall</span></div>
+          <h2 class="section-title">Birthday Wishes Guestbook</h2>
+          <p class="section-subtitle">
+            Leave a wish, toast, or favorite memory — every note launches a shooting star across the 3D sky and stays glowing on this wall.
+          </p>
+        </div>
+
+        <form class="glass-card wishes-compose reveal" id="wish-form" novalidate>
+          <div class="form-grid">
+            <div class="form-field">
+              <label for="wish-name">Your Name *</label>
+              <input class="input" id="wish-name" type="text" placeholder="Samira Patel" required />
+            </div>
+            <div class="form-field">
+              <label for="wish-relation">How We Know Each Other</label>
+              <select class="select" id="wish-relation">
+                <option value="Best Friend">Best Friend</option>
+                <option value="Family">Family</option>
+                <option value="Travel Buddy">Travel Buddy</option>
+                <option value="Colleague">Colleague</option>
+                <option value="Partner">Partner</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="wish-badge">Note Type</label>
+              <select class="select" id="wish-badge">
+                <option value="Wish">Wish</option>
+                <option value="Toast">Toast</option>
+                <option value="Memory">Memory</option>
+                <option value="Roast">Playful Roast</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="wish-accent">Starlight Accent</label>
+              <input class="input" id="wish-accent" type="color" value="#f6c97a" style="height: 44px; padding: 4px;" />
+            </div>
+            <div class="form-field full">
+              <label for="wish-message">Your Birthday Message * <span id="wish-char-count" style="color: var(--text-muted); font-family: var(--font-mono); margin-left: 0.4rem;">0 / 280</span></label>
+              <textarea class="textarea" id="wish-message" maxlength="280" placeholder="Write something unforgettable..." required></textarea>
+              <div class="prompt-chips">
+                <button type="button" class="prompt-chip" data-prompt="My favorite memory with you is still ">Favorite memory...</button>
+                <button type="button" class="prompt-chip" data-prompt="Here's to a new orbit filled with ">Here's to your next year...</button>
+                <button type="button" class="prompt-chip" data-prompt="Thank you for always bringing ">A quick thank you...</button>
+              </div>
+            </div>
+            <div class="form-field full" style="display:flex; flex-direction:row; justify-content:flex-end;">
+              <button type="submit" class="btn btn-primary">Send Wish Into Orbit ✦</button>
+            </div>
+          </div>
+        </form>
+
+        <div class="wishes-toolbar reveal">
+          <div class="filter-pills" id="wishes-filters">
+            <button class="pill-btn active" data-rel="all">All</button>
+            <button class="pill-btn" data-rel="Best Friend">Friends</button>
+            <button class="pill-btn" data-rel="Family">Family</button>
+            <button class="pill-btn" data-rel="Travel Buddy">Travel</button>
+            <button class="pill-btn" data-rel="Colleague">Colleagues</button>
+          </div>
+
+          <div style="display: flex; gap: 0.6rem; flex-wrap: wrap; align-items: center;">
+            <input class="input wishes-search" id="wish-search" type="search" placeholder="Search wishes..." />
+            <select class="select" id="wish-sort" style="width: auto;">
+              <option value="newest">Newest First</option>
+              <option value="loved">Most Loved</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="wishes-masonry reveal" id="wishes-grid"></div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SECTION 7: INTERACTIVE MAKE-A-WISH FINALE
+         ================================================================ -->
+    <section class="section" id="finale">
+      <div class="container">
+        <div class="glass-card finale-card reveal">
+          <div class="eyebrow"><span class="eyebrow-dot"></span><span>Final Chapter</span></div>
+          <h2 class="section-title">Make a Birthday Wish</h2>
+          <p class="section-subtitle" id="finale-instruction">
+            Close your eyes, think of something magical, and click each glowing candle to blow it out.
+          </p>
+
+          <div class="cake-stage" aria-label="Interactive birthday cake with three clickable candles">
+            <div class="candles-row" id="candles-row">
+              <div class="candle" role="button" tabindex="0" aria-label="Blow out candle 1">
+                <span class="candle-wick"></span>
+                <span class="flame"></span>
+                <span class="smoke"></span>
+              </div>
+              <div class="candle" role="button" tabindex="0" aria-label="Blow out candle 2">
+                <span class="candle-wick"></span>
+                <span class="flame"></span>
+                <span class="smoke"></span>
+              </div>
+              <div class="candle" role="button" tabindex="0" aria-label="Blow out candle 3">
+                <span class="candle-wick"></span>
+                <span class="flame"></span>
+                <span class="smoke"></span>
+              </div>
+            </div>
+            <div class="cake-tier cake-tier-top"></div>
+            <div class="cake-tier cake-tier-bottom"></div>
+            <div class="cake-plate"></div>
+          </div>
+
+          <div style="display:flex; justify-content:center; gap:0.75rem; flex-wrap:wrap;">
+            <button class="btn btn-primary" id="btn-blow-candles">Blow Out Candles ✨</button>
+            <button class="btn btn-secondary" id="btn-relight-candles">Relight Candles</button>
+          </div>
+
+          <div class="secret-toast" id="secret-toast">
+            "May every quiet dream you carry find its brightest sky this year — happy birthday, Elena."
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong id="footer-brand" style="font-family: var(--font-display); font-size: 1.2rem; color: var(--text-primary);">Elena's 25th Universe</strong>
+        <p style="font-size: 0.78rem; margin-top: 0.2rem;">Crafted with synchronized Three.js starlight &amp; local browser persistence.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#hero">Top ↑</a>
+        <a href="#countdown">Countdown</a>
+        <a href="#memories">Memories</a>
+        <a href="#schedule">RSVP</a>
+        <button id="btn-footer-customize">Customize Site</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating quick customize trigger -->
+  <button class="fab-customize" id="fab-customize" aria-label="Open live customization panel">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+    <span>Customize</span>
+  </button>
+
+  <!-- ================================================================
+       LIVE CUSTOMIZATION DRAWER
+       ================================================================ -->
+  <div class="drawer-backdrop" id="drawer-backdrop"></div>
+  <aside class="customizer-drawer" id="customizer-drawer" aria-label="Live customization panel" aria-hidden="true">
+    <div class="drawer-header">
+      <h3>Live Studio</h3>
+      <button class="icon-btn" id="btn-close-customizer" aria-label="Close customizer">✕</button>
+    </div>
+
+    <div class="drawer-tabs" role="tablist">
+      <button class="drawer-tab active" data-tab="theme">Theme</button>
+      <button class="drawer-tab" data-tab="event">Event</button>
+      <button class="drawer-tab" data-tab="universe">Universe</button>
+      <button class="drawer-tab" data-tab="data">Data</button>
+    </div>
+
+    <div class="drawer-body">
+      <!-- THEME TAB -->
+      <div class="drawer-pane active" data-pane="theme">
+        <div class="bento-tag" style="margin-bottom:0;">Synchronized Presets</div>
+        <div class="theme-grid" id="theme-preset-grid"></div>
+
+        <div class="bento-tag" style="margin:0.5rem 0 0;">Fine-Tune Palette</div>
+        <div class="color-row">
+          <label class="color-picker-wrap">
+            Primary
+            <input type="color" id="custom-primary" value="#f6c97a" />
+          </label>
+          <label class="color-picker-wrap">
+            Secondary
+            <input type="color" id="custom-secondary" value="#ff5f9e" />
+          </label>
+          <label class="color-picker-wrap">
+            Void Sky
+            <input type="color" id="custom-bg" value="#07040f" />
+          </label>
+        </div>
+
+        <button class="btn btn-ghost btn-sm" id="btn-reset-colors">Reset Colors to Preset</button>
+
+        <div class="slider-field">
+          <div class="slider-field-head">
+            <span>Glass Blur Intensity</span>
+            <strong id="val-blur">20px</strong>
+          </div>
+          <input type="range" id="ctrl-blur" min="4" max="36" value="20" />
+        </div>
+      </div>
+
+      <!-- EVENT TAB -->
+      <div class="drawer-pane" data-pane="event">
+        <div class="form-field">
+          <label for="cfg-name">Honoree Name</label>
+          <input class="input" id="cfg-name" type="text" />
+        </div>
+        <div class="form-field">
+          <label for="cfg-age">Milestone Age / Number</label>
+          <input class="input" id="cfg-age" type="number" min="1" max="150" />
+        </div>
+        <div class="form-field">
+          <label for="cfg-eyebrow">Hero Eyebrow Label</label>
+          <input class="input" id="cfg-eyebrow" type="text" />
+        </div>
+        <div class="form-field">
+          <label for="cfg-subtitle">Hero Subtitle</label>
+          <textarea class="textarea" id="cfg-subtitle" rows="3"></textarea>
+        </div>
+        <div class="form-field">
+          <label for="cfg-date">Party Date &amp; Time</label>
+          <input class="input" id="cfg-date" type="datetime-local" />
+        </div>
+        <div class="form-field">
+          <label for="cfg-venue">Venue Name</label>
+          <input class="input" id="cfg-venue" type="text" />
+        </div>
+        <div class="form-field">
+          <label for="cfg-address">Venue Address</label>
+          <input class="input" id="cfg-address" type="text" />
+        </div>
+        <div class="form-field">
+          <label for="cfg-dress">Dress Code</label>
+          <input class="input" id="cfg-dress" type="text" />
+        </div>
+        <div class="form-field">
+          <label for="cfg-toast">Secret Finale Toast</label>
+          <textarea class="textarea" id="cfg-toast" rows="2"></textarea>
+        </div>
+      </div>
+
+      <!-- UNIVERSE TAB -->
+      <div class="drawer-pane" data-pane="universe">
+        <div class="form-field">
+          <label for="ctrl-geometry">3D Centerpiece Style</label>
+          <select class="select" id="ctrl-geometry">
+            <option value="crown">Celestial Crown &amp; Rings</option>
+            <option value="orbital">Harmonic Orbital Spheres</option>
+            <option value="crystals">Floating Star Crystals</option>
+          </select>
+        </div>
+
+        <div class="slider-field">
+          <div class="slider-field-head">
+            <span>Starfield Density</span>
+            <strong id="val-density">100%</strong>
+          </div>
+          <input type="range" id="ctrl-density" min="35" max="150" step="5" value="100" />
+        </div>
+
+        <div class="slider-field">
+          <div class="slider-field-head">
+            <span>Orbit &amp; Drift Speed</span>
+            <strong id="val-speed">1.0×</strong>
+          </div>
+          <input type="range" id="ctrl-speed" min="0" max="2.5" step="0.1" value="1" />
+        </div>
+
+        <div class="slider-field">
+          <div class="slider-field-head">
+            <span>Nebula Glow Intensity</span>
+            <strong id="val-glow">100%</strong>
+          </div>
+          <input type="range" id="ctrl-glow" min="20" max="160" step="10" value="100" />
+        </div>
+
+        <div class="toggle-row">
+          <span>Shooting Stars</span>
+          <button type="button" class="switch on" id="toggle-comets" aria-pressed="true"></button>
+        </div>
+
+        <div class="toggle-row">
+          <span>Celebration Audio Chimes</span>
+          <button type="button" class="switch" id="toggle-audio" aria-pressed="false"></button>
+        </div>
+
+        <div class="toggle-row">
+          <span>Reduced Motion Mode</span>
+          <button type="button" class="switch" id="toggle-motion" aria-pressed="false"></button>
+        </div>
+
+        <button class="btn btn-primary btn-sm" id="btn-drawer-fireworks">Launch Grand Fireworks ✦</button>
+      </div>
+
+      <!-- DATA TAB -->
+      <div class="drawer-pane" data-pane="data">
+        <p class="bento-copy" style="margin-top:0;">
+          All customizations, RSVPs, wishes, and uploaded photos are persisted locally inside your browser.
+        </p>
+        <div class="stat-grid">
+          <div class="stat-tile">
+            <div class="stat-value" id="data-photos-count">6</div>
+            <div class="stat-label">Gallery Photos</div>
+          </div>
+          <div class="stat-tile">
+            <div class="stat-value" id="data-uploads-count">0</div>
+            <div class="stat-label">Local Uploads</div>
+          </div>
+          <div class="stat-tile">
+            <div class="stat-value" id="data-rsvps-count">0</div>
+            <div class="stat-label">RSVPs Saved</div>
+          </div>
+          <div class="stat-tile">
+            <div class="stat-value" id="data-wishes-count">6</div>
+            <div class="stat-label">Guestbook Wishes</div>
+          </div>
+        </div>
+
+        <button class="btn btn-secondary btn-sm" id="btn-export-config">Export Settings JSON</button>
+        <label class="btn btn-secondary btn-sm" style="cursor:pointer;">
+          Import Settings JSON
+          <input type="file" id="import-config-input" accept="application/json" hidden />
+        </label>
+        <button class="btn btn-ghost btn-sm" id="btn-clear-backdrop" style="display:none;">Clear Photo Backdrop Tint</button>
+        <button class="btn btn-ghost btn-sm" id="btn-reset-all" style="color: #ff8aa5; border-color: rgba(255,138,165,0.35);">Reset Everything to Defaults</button>
+      </div>
+    </div>
+
+    <div class="drawer-footer">
+      <button class="btn btn-primary btn-sm" style="flex:1;" id="btn-done-customizer">Done</button>
+    </div>
+  </aside>
+
+  <!-- ================================================================
+       MODALS: UPLOAD PHOTOS, LIGHTBOX, ADD TIMELINE STOP, GUEST LIST
+       ================================================================ -->
+
+  <!-- Upload Modal -->
+  <div class="modal-backdrop" id="upload-modal" role="dialog" aria-modal="true" aria-labelledby="upload-modal-title">
+    <div class="modal-card">
+      <div class="card-header-row">
+        <h3 class="card-title" id="upload-modal-title">Add Local Photos</h3>
+        <button class="icon-btn" data-close="upload-modal" aria-label="Close modal">✕</button>
+      </div>
+      <form id="upload-form" class="form-grid">
+        <div class="form-field full">
+          <label for="upload-file-input">Select Images (JPG, PNG, WebP)</label>
+          <input class="input" id="upload-file-input" type="file" accept="image/*" multiple required />
+          <div class="upload-preview-grid" id="upload-preview-grid"></div>
+        </div>
+        <div class="form-field">
+          <label for="upload-title">Title (optional)</label>
+          <input class="input" id="upload-title" type="text" placeholder="Golden Hour Laughs" />
+        </div>
+        <div class="form-field">
+          <label for="upload-year">Date / Year</label>
+          <input class="input" id="upload-year" type="text" placeholder="2026" />
+        </div>
+        <div class="form-field full">
+          <label for="upload-category">Album Category</label>
+          <select class="select" id="upload-category">
+            <option value="Celebrations">Celebrations</option>
+            <option value="Adventures">Adventures</option>
+            <option value="Milestones">Milestones</option>
+          </select>
+        </div>
+        <div class="form-field full">
+          <label for="upload-caption">Caption</label>
+          <textarea class="textarea" id="upload-caption" rows="2" placeholder="Describe this moment..."></textarea>
+        </div>
+        <div class="form-field full" style="display:flex; flex-direction:row; justify-content:flex-end; gap:0.65rem;">
+          <button type="button" class="btn btn-ghost btn-sm" data-close="upload-modal">Cancel</button>
+          <button type="submit" class="btn btn-primary btn-sm">Save to Gallery</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Lightbox Modal -->
+  <div class="modal-backdrop" id="lightbox-modal" role="dialog" aria-modal="true" aria-label="Photo lightbox">
+    <div class="lightbox-card">
+      <div class="lightbox-img-wrap">
+        <button class="lightbox-nav lightbox-prev" id="lightbox-prev" aria-label="Previous photo">‹</button>
+        <img id="lightbox-img" src="" alt="" />
+        <button class="lightbox-nav lightbox-next" id="lightbox-next" aria-label="Next photo">›</button>
+      </div>
+      <div class="lightbox-side">
+        <div>
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem;">
+            <span class="eyebrow" id="lightbox-cat">Memory</span>
+            <button class="icon-btn" data-close="lightbox-modal" aria-label="Close lightbox">✕</button>
+          </div>
+          <h3 class="card-title" id="lightbox-title" style="margin-top:1rem;">Photo Title</h3>
+          <p style="font-family:var(--font-mono); font-size:0.75rem; color:var(--accent-primary); margin-top:0.25rem;" id="lightbox-date">2026</p>
+          <p class="bento-copy" id="lightbox-caption" style="margin-top:0.9rem;"></p>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:0.55rem;">
+          <button class="btn btn-secondary btn-sm" id="lightbox-like-btn">♥ Like Photo</button>
+          <button class="btn btn-ghost btn-sm" id="lightbox-backdrop-btn">Use as Soft Backdrop Tint</button>
+          <button class="btn btn-ghost btn-sm" id="lightbox-delete-btn" style="color:#ff8aa5; display:none;">Delete Uploaded Photo</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Timeline Stop Modal -->
+  <div class="modal-backdrop" id="stop-modal" role="dialog" aria-modal="true" aria-labelledby="stop-modal-title">
+    <div class="modal-card">
+      <div class="card-header-row">
+        <h3 class="card-title" id="stop-modal-title">Add Schedule Stop</h3>
+        <button class="icon-btn" data-close="stop-modal" aria-label="Close modal">✕</button>
+      </div>
+      <form id="stop-form" class="form-grid">
+        <div class="form-field">
+          <label for="stop-time">Time *</label>
+          <input class="input" id="stop-time" type="text" placeholder="12:00 AM" required />
+        </div>
+        <div class="form-field">
+          <label for="stop-title">Title *</label>
+          <input class="input" id="stop-title" type="text" placeholder="Midnight Fireworks" required />
+        </div>
+        <div class="form-field full">
+          <label for="stop-desc">Description</label>
+          <textarea class="textarea" id="stop-desc" rows="2" placeholder="Where to meet and what's happening..."></textarea>
+        </div>
+        <div class="form-field full" style="display:flex; flex-direction:row; justify-content:flex-end; gap:0.65rem;">
+          <button type="button" class="btn btn-ghost btn-sm" data-close="stop-modal">Cancel</button>
+          <button type="submit" class="btn btn-primary btn-sm">Add to Itinerary</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Guest List Modal -->
+  <div class="modal-backdrop" id="guests-modal" role="dialog" aria-modal="true" aria-labelledby="guests-modal-title">
+    <div class="modal-card">
+      <div class="card-header-row">
+        <h3 class="card-title" id="guests-modal-title">Saved Guest List</h3>
+        <button class="icon-btn" data-close="guests-modal" aria-label="Close modal">✕</button>
+      </div>
+      <div id="guests-modal-list" style="display:flex; flex-direction:column; gap:0.6rem;"></div>
+    </div>
+  </div>
+
+  <!-- Toast notifications -->
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+  <!-- Scripts (classic script tags work seamlessly over both file:// and http://) -->
+  <script src="vendor/three.min.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/confetti.js"></script>
+  <script src="js/universe.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
